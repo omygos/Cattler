@@ -1,0 +1,24 @@
+# Android Studio / Gradle
+.gradle/
+local.properties
+.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.ap_
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# Arduino / VS Code
+.vscode/
+*.bin
+*.elf

@@ -22,3 +22,6 @@ env/
 .vscode/
 *.bin
 *.elf
+
+#  google
+google-services.json

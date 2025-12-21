@@ -61,7 +61,7 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:33.2.0"))
     implementation("com.google.firebase:firebase-messaging-ktx")
 
-    // ✅ MQTT (Modern Library)
+    //  MQTT (Modern Library)
     implementation("com.github.hannesa2:paho.mqtt.android:3.3.5")
     implementation("androidx.work:work-runtime:2.9.0")
 

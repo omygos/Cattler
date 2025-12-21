@@ -10,10 +10,9 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.cattler.databinding.ItemCattleCardBinding
 
-// ✅ CHANGED: Now extends ListAdapter for better performance
 class CattleAdapter : ListAdapter<Cattle, CattleAdapter.CattleViewHolder>(CattleDiffCallback()) {
 
-    // ✅ UPDATED: ViewHolder now uses ViewBinding
+
     class CattleViewHolder(private val binding: ItemCattleCardBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
@@ -33,7 +32,7 @@ class CattleAdapter : ListAdapter<Cattle, CattleAdapter.CattleViewHolder>(Cattle
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CattleViewHolder {
-        // ✅ UPDATED: Inflate using ViewBinding
+
         val binding = ItemCattleCardBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,
@@ -43,13 +42,13 @@ class CattleAdapter : ListAdapter<Cattle, CattleAdapter.CattleViewHolder>(Cattle
     }
 
     override fun onBindViewHolder(holder: CattleViewHolder, position: Int) {
-        // ✅ UPDATED: Get item from ListAdapter
+
         val cattle = getItem(position)
         holder.bind(cattle)
     }
 }
 
-// ✅ ADDED: This class tells the adapter how to efficiently calculate changes
+// This class tells the adapter how to efficiently calculate changes
 class CattleDiffCallback : DiffUtil.ItemCallback<Cattle>() {
     override fun areItemsTheSame(oldItem: Cattle, newItem: Cattle): Boolean {
         return oldItem.id == newItem.id

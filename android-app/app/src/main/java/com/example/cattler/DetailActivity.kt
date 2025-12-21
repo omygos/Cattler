@@ -61,7 +61,7 @@ class DetailActivity : AppCompatActivity() {
             if (json.getString("id") != currentCowId) return
 
             val distance = json.getDouble("distance").toFloat()
-            // ✅ SAFE PARSING
+
             val temp = json.optDouble("temperature", 38.5).toFloat()
             val timestamp = if(json.has("timestamp")) json.getString("timestamp")
             else SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
@@ -144,7 +144,7 @@ class DetailActivity : AppCompatActivity() {
         }
         chart.axisRight.isEnabled = false
 
-        // Initial Viewport
+
         if (entries.isNotEmpty()) {
             chart.setVisibleXRangeMaximum(20f)
             chart.moveViewToX(entries.size.toFloat())

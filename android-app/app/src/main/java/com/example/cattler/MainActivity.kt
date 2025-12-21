@@ -52,7 +52,7 @@ class MainActivity : AppCompatActivity() {
             val json = JSONObject(payload)
             val cowId = json.getString("id")
             val distance = json.getDouble("distance")
-            // ✅ SAFE PARSING
+
             val temp = json.optDouble("temperature", 38.5)
             val timestamp = if(json.has("timestamp")) json.getString("timestamp") else "Live"
 

@@ -16,15 +16,12 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     private val TAG = "FCM_Service"
 
-    /**
-     * This is called when your app is first installed or when the token is refreshed.
-     * You MUST send this token to your Raspberry Pi server!
-     */
+
     override fun onNewToken(token: String) {
         super.onNewToken(token)
         Log.d(TAG, "Refreshed token: $token")
 
-        // ✅ Send token to your Raspberry Pi server
+
         sendTokenToServer(token)
     }
 
@@ -46,9 +43,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
     }
 
-    /**
-     * ✅ Sends the FCM token to your Raspberry Pi backend.
-     */
+
     private fun sendTokenToServer(token: String) {
         CoroutineScope(Dispatchers.IO).launch {
             try {
@@ -65,9 +60,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
     }
 
-    /**
-     * Shows a notification when a message arrives from Firebase.
-     */
+
     private fun sendNotification(title: String, messageBody: String) {
         val channelId = "cattle_alert_channel"
         val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -84,7 +77,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             notificationManager.createNotificationChannel(channel)
         }
 
-        // Build the notification
+
         val notificationBuilder = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(R.mipmap.ic_launcher) // TODO: Replace with proper icon
             .setContentTitle(title)

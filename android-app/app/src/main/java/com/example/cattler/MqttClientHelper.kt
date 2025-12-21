@@ -16,7 +16,7 @@ class MqttClientHelper(context: Context) {
     private val clientId: String
 
     init {
-        // ✅ USING THE IP YOU JUST SHOWED ME
+
         val serverIp = "10.179.14.25"
         serverUri = "tcp://$serverIp:1883"
         clientId = MqttClient.generateClientId()
@@ -35,11 +35,11 @@ class MqttClientHelper(context: Context) {
 
             client.connect(options, null, object : IMqttActionListener {
                 override fun onSuccess(asyncActionToken: IMqttToken?) {
-                    Log.d(TAG, "✅ MQTT Connection SUCCESS")
+                    Log.d(TAG, "MQTT Connection SUCCESS")
                     onSuccess()
                 }
                 override fun onFailure(asyncActionToken: IMqttToken?, exception: Throwable?) {
-                    Log.e(TAG, "❌ MQTT Connection FAILED: ${exception?.message}")
+                    Log.e(TAG, "MQTT Connection FAILED: ${exception?.message}")
                     onFailure(exception ?: RuntimeException("Unknown"))
                 }
             })
@@ -53,10 +53,10 @@ class MqttClientHelper(context: Context) {
         try {
             client.subscribe(topic, 1, null, object : IMqttActionListener {
                 override fun onSuccess(asyncActionToken: IMqttToken?) {
-                    Log.d(TAG, "✅ Subscribed to $topic")
+                    Log.d(TAG, "Subscribed to $topic")
                 }
                 override fun onFailure(asyncActionToken: IMqttToken?, exception: Throwable?) {
-                    Log.e(TAG, "❌ Failed to subscribe to $topic")
+                    Log.e(TAG, "Failed to subscribe to $topic")
                 }
             })
 
